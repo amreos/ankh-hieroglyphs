@@ -36,16 +36,16 @@ const Catalog = (() => {
     }
   }catch(_){/* keep the embedded version */}
   function panel(){
-    return `<div class="explain"><b>نسخة القاموس ${num(version)}</b>
-    <p>${num(lex.filter(r=>r[6]).length)} مدخلًا بمعنى عربي. يظل القاموس متاحًا من غير إنترنت.</p></div>
-    ${BUILT_IN.repo?`<p>يتصل التطبيق بـ GitHub عند ضغط زر البحث فقط. لا يرسل كلمات البحث أو المفضلة أو تقدّمك.</p>
+    return `<div class="explain"><b>${ui('نسخة القاموس')} ${num(version)}</b>
+    <p>${num(lex.filter(r=>r[6]).length)} ${ui('مدخلًا بمعنى عربي. يظل القاموس متاحًا من غير إنترنت.')}</p></div>
+    ${BUILT_IN.repo?`<p>${ui('يتصل التطبيق بـ GitHub عند ضغط زر البحث فقط. لا يرسل كلمات البحث أو المفضلة أو تقدّمك.')}</p>
     <div class="crumb">${esc(BUILT_IN.repo)}</div>
-    <button class="btn wide" id="checkOnline">ابحث عن تحديث</button>`:''}
-    <p>لو معاك ملف تصحيحات من مصدر موثوق، تقدر تضيفه من جهازك.</p>
+    <button class="btn wide" id="checkOnline">${ui('ابحث عن تحديث')}</button>`:''}
+    <p>${ui('لو معاك ملف تصحيحات من مصدر موثوق، تقدر تضيفه من جهازك.')}</p>
     <input id="updatePicker" type="file" accept="application/json,.json" hidden>
-    <button class="btn wide secondary" id="chooseUpdate">اختيار ملف JSON</button>
+    <button class="btn wide secondary" id="chooseUpdate">${ui('اختيار ملف JSON')}</button>
     <div class="explain" id="updateNotice" hidden role="status"></div>
-    ${version>BUILT_IN.version?'<button id="undoUpdate" class="link more">الرجوع للقاموس المرفق</button>':''}`;
+    ${version>BUILT_IN.version?'<button id="undoUpdate" class="link more">' + ui('الرجوع للقاموس المرفق') + '</button>':''}`;
   }
   function say(text) {
     const el=document.getElementById('updateNotice');
@@ -58,7 +58,7 @@ const Catalog = (() => {
       if(data)localStorage.setItem(storageKey,JSON.stringify(data));
       else localStorage.removeItem(storageKey);
       location.reload();
-    }catch(_){say('مساحة الحفظ غير كافية. احتفظنا بالنسخة الحالية.')}
+    }catch(_){say(ui('مساحة الحفظ غير كافية. احتفظنا بالنسخة الحالية.'))}
   }
   function confirmBox(text,label,data) {
     const el=say(text);
@@ -73,26 +73,26 @@ const Catalog = (() => {
     try{
       if(text.length>2097152)throw Error();
       const pack=JSON.parse(text), changes=inspect(pack);
-      if(pack.version<=version){say('النسخة الحالية مساوية أو أحدث.');return}
-      const preview=changes.slice(0,3).map(([r,i,v])=>r[0]+' · '+(r[i]||'بدون')+' ⇠ '+(v||'بدون')).join(' / ');
-      confirmBox('الإصدار '+num(pack.version)+' يغيّر '+num(changes.length)+' من المعاني. '+preview+
-        ' سيُعاد فتح التطبيق ويظل تقدّمك محفوظًا.','طبّق التحديث',
+      if(pack.version<=version){say(ui('النسخة الحالية مساوية أو أحدث.'));return}
+      const preview=changes.slice(0,3).map(([r,i,v])=>r[0]+' · '+(r[i]||ui('بدون'))+' ⇠ '+(v||ui('بدون'))).join(' / ');
+      confirmBox(ui('الإصدار ')+num(pack.version)+ui(' يغيّر ')+num(changes.length)+ui(' من المعاني. ')+preview+
+        ui(' سيُعاد فتح التطبيق ويظل تقدّمك محفوظًا.'),ui('طبّق التحديث'),
         {format:pack.format,base:pack.base,version:pack.version,changes:pack.changes});
-    }catch(_){say('الملف غير متوافق. احتفظنا بالقاموس الحالي.')}
+    }catch(_){say(ui('الملف غير متوافق. احتفظنا بالقاموس الحالي.'))}
   }
   document.addEventListener('click',async e=>{
     const button=e.target;
     if(button.id==='chooseUpdate')document.getElementById('updatePicker').click();
-    if(button.id==='undoUpdate')confirmBox('هترجع للمعاني المرفقة مع التطبيق وتحتفظ بتقدّمك.','تأكيد الرجوع',null);
+    if(button.id==='undoUpdate')confirmBox(ui('هترجع للمعاني المرفقة مع التطبيق وتحتفظ بتقدّمك.'),ui('تأكيد الرجوع'),null);
     if(button.id==='checkOnline' && BUILT_IN.repo){
-      button.disabled=true;say('جاري فحص الإصدار المتاح…');
+      button.disabled=true;say(ui('جاري فحص الإصدار المتاح…'));
       const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
       try{
         const response=await fetch('/check-updates',{credentials:'omit',cache:'no-store',signal:ctrl.signal});
         if(!response.ok) throw Error();
         const text=await response.text();
         if(button.isConnected)review(text);
-      }catch(_){if(button.isConnected)say('تعذّر التحقق الآن. قاموسك متاح دون اتصال.')}
+      }catch(_){if(button.isConnected)say(ui('تعذّر التحقق الآن. قاموسك متاح دون اتصال.'))}
       finally{clearTimeout(timer);button.disabled=false}
     }
   });
@@ -100,10 +100,10 @@ const Catalog = (() => {
     const input=e.target;
     if(input.id!=='updatePicker'||!input.files.length)return;
     const file=input.files[0];input.value='';
-    if(file.size>2097152||!file.size){say('اختر ملف تحديث صالحًا حتى ٢ ميجابايت.');return}
+    if(file.size>2097152||!file.size){say(ui('اختر ملف تحديث صالحًا حتى ٢ ميجابايت.'));return}
     const reader=new FileReader();
     reader.onload=()=>{if(input.isConnected)review(reader.result)};
-    reader.onerror=()=>say('تعذّر فتح الملف.');
+    reader.onerror=()=>say(ui('تعذّر فتح الملف.'));
     reader.readAsText(file,'UTF-8');
   });
   return {panel};
