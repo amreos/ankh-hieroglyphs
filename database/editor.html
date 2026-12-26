@@ -1,0 +1,73 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عَنخ • تحرير القاموس</title>
+<style>
+@font-face{font-family:Glyph;src:url(glyph.ttf)}
+@font-face{font-family:Arabic;src:url(body.ttf)}
+@font-face{font-family:Heading;src:url(title.ttf);font-weight:bold}
+:root{--teal:#0a4542;--a:#087363;--dim:#546765;--line:#dce4de;--mint:#e2f5ef;--sun:#ffcd70}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f8f3;color:#143a37;font:16px/1.75 Arabic,system-ui,Glyph;overflow-wrap:anywhere}
+header{color:#fff;background:var(--teal);border-bottom:3px solid var(--sun)}
+.top,main{max-width:1250px;margin:auto;padding:17px 26px}
+.top,.row,nav,.actions,.entry,.brand{display:flex;align-items:center;gap:12px}
+.top,.spread{justify-content:space-between}.top,nav,.actions{flex-wrap:wrap}
+.brand b{font:700 23px Heading}.brand span:first-child,.g{font-family:Glyph;direction:ltr;unicode-bidi:isolate}
+.brand span:first-child{font-size:44px;color:var(--sun);line-height:1.1}.brand .divider{height:28px;border-right:1px solid #89a8a1}
+button,input,textarea,select,a{font:inherit;color:inherit;min-width:0}
+button,a{border-radius:11px;border:1px solid var(--line);cursor:pointer;background:white;padding:8px 16px;text-decoration:none;font-weight:bold}
+button:disabled{cursor:default;opacity:.48}
+a{background:none;border-color:#639590;color:#fff}
+a.primary{background:var(--sun);color:#183832;border-color:var(--sun)}
+nav{margin:5px 0 18px;gap:8px}
+nav button{flex:1 0 auto;border-radius:14px;padding:13px 15px;text-align:right}
+nav b{display:block;font:700 21px/1.3 system-ui;letter-spacing:.6px}
+nav button.on,.submit{background:var(--a);border-color:var(--a);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:18px;background:white;min-width:0;overflow:hidden}
+.content{padding:18px 22px}
+aside{position:sticky;top:12px;max-height:calc(100vh - 26px);overflow-y:auto}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input,textarea,select{background:#fff;border:1px solid #c7d6d2;border-radius:10px;padding:10px 12px;max-width:100%;width:100%}
+select{width:38%;font-size:15px}
+textarea{resize:vertical;display:block}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #e0ab3e;outline-offset:1px}
+.entry{width:100%;background:white;justify-content:flex-start;border-radius:0;border:0;border-top:1px solid var(--line);text-align:right;padding:12px 18px}
+.entry:hover,button:not(.submit,.on):hover{background:#f5f9f8}
+.entry.on{background:var(--mint);box-shadow:inset -4px 0 0 var(--a)}
+.entry .g{font-size:29px;line-height:1.4;width:24%;text-align:center;overflow:hidden;white-space:nowrap}
+.entry .rec{flex:1;min-width:0}.rec strong{font:600 17px system-ui}
+.cut{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+small,.muted{color:var(--dim);font-size:14px;font-weight:400}
+header small{color:#d1e8e4}
+#note{position:fixed;bottom:18px;right:50%;transform:translateX(50%);color:white;background:var(--teal);padding:10px 22px;border-radius:13px;z-index:4;width:max-content;max-width:94vw}
+#note:empty{display:none}
+.box{background:#f6f3e8;border-radius:13px;text-align:center;padding:14px;margin:14px 0}
+.box .g{font-size:38px;display:block;line-height:1.4}
+.box bdi{font-size:20px}
+h2,h3,p{margin:0 0 8px}h2{font:700 19px Heading}h3{font:700 16px Heading;margin-top:16px}
+.id{font:14px system-ui;border-radius:8px;background:#eaf2f2;padding:6px 10px;color:var(--teal)}
+#detail .submit{width:100%;margin-top:15px}.ref{border-top:1px solid var(--line);padding:11px 0}
+#source{font-size:15px}
+#back{display:none}
+@media(max-width:800px){.grid{display:block}main,.top{padding:14px}nav button{width:43%;padding:8px 12px}.actions{gap:8px;font-size:14px}aside{display:none;max-height:none}body.edit aside{display:block}body.edit #list{display:none}#back{display:block}nav b{font-size:18px}.content{padding:14px}select{width:46%}}
+</style>
+<header><div class="top">
+ <div class="brand"><span>𓋹</span><b>عَنخ</b><span class="divider"></span><span>تحرير القاموس<br><small id="version">على هذا الجهاز</small></span></div>
+ <div class="actions"><a href="backup" download>نسخة احتياطية</a><a class="primary" href="export" download>تنزيل تحديث للموبايل</a></div>
+</div></header>
+<main>
+<nav id="sections"></nav>
+<div class="grid">
+<section class="panel" id="list">
+<div class="content"><div class="row"><input type="search" id="query" placeholder="كلمة أو رمز أو رقم" dir="auto" aria-label="بحث">
+<select id="scope" aria-label="فلترة"><option value="all">كل المداخل</option><option value="empty">بلا ترجمة</option><option value="translated">بمعنى عربي</option><option value="modified">عدّلتها</option></select></div>
+<small id="hint"></small></div>
+<div id="results"></div>
+<div class="row spread content"><button id="prev">السابق</button><small id="page"></small><button id="next">التالي</button></div>
+</section>
+<aside class="panel"><div class="content"><button id="back">رجوع للنتائج</button><div id="detail"></div></div></aside>
+</div></main>
+<div role="status" id="note"></div><script src="editor.js"></script></html>
