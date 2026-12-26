@@ -1,0 +1,19 @@
+ANKH — Data sources and credits
+
+Thesaurus Linguae Aegyptiae (TLA), https://thesaurus-linguae-aegyptiae.de/
+1. Thesaurus Linguae Aegyptiae Lemmata in Wikidata 2024, corpus issue 19. Edited by Tonio Sebastian Richter & Daniel A. Werning for the Berlin-Brandenburgische Akademie der Wissenschaften and Hans-Werner Fischer-Elfert & Peter Dils for the Sächsische Akademie der Wissenschaften zu Leipzig. 2025. https://nbn-resolving.org/urn:nbn:de:kobv:b4-opus4-54021
+2. Database snapshot of project "Strukturen und Transformationen des Wortschatzes der ägyptischen Sprache" (excerpt from January 2018), edited by Tonio Sebastian Richter & Ingelore Hafemann on behalf of Berlin-Brandenburgische Akademie der Wissenschaften (2018). https://nbn-resolving.org/urn:nbn:de:kobv:b4-opus4-29190
+3. Thesaurus Linguae Aegyptiae, Original Earlier Egyptian sentences, corpus v18, premium, v1.1 (16 February 2024), edited by Tonio Sebastian Richter, Daniel A. Werning, Hans-Werner Fischer-Elfert and Peter Dils for the above academies.
+https://huggingface.co/datasets/thesaurus-linguae-aegyptiae/tla-Earlier_Egyptian_original-v18-premium
+Full citations, original credits and documentation accompany the source in the data folder.
+
+These datasets and their adaptations in lex.js, corpus.js and Arabic glosses are licensed under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+Changes for ANKH: subset of fields, merged by TLA identifier giving priority to issue 19; excluded obsolete records from the 2018 supplement. The 2018 label is a year and is not corpus v18. Codes mapped to Unicode for directly representable signs, linear display, selected Arabic glosses and translations, Arabic labels, indexing and cross-links. Some signs are represented by codes. Where provided the Arabic gloss can reflect only the first sense, and is not an official translation. No endorsement by the source projects is implied.
+
+Egyptian sign index: Unicode 17.0.0 Unikemet. Selected fields for U+13000 through U+1342E, functional categories adapted, Arabic annotations added, simplified transliteration. https://www.unicode.org/Public/17.0.0/ucd/Unikemet.txt
+Educational references
+Bibliotheca Alexandrina, Learn Hieroglyphs, lessons 53–61 and 64
+https://www.bibalex.org/learnhieroglyphs/Lesson/Introduction_Ar.aspx
+The Metropolitan Museum of Art, The Art of Ancient Egypt, A Resource for Educators, p. 48.
+J. P. Allen, Middle Egyptian, 3rd ed., lesson 2, DOI 10.1017/CBO9781107283930.003.

@@ -1,0 +1,15 @@
+out/
+prebuilt/
+.work.*/
+*.apk
+*.aab
+*.idsig
+*.der
+*.jks
+*.keystore
+*.p12
+password.txt
+local.properties
+__pycache__/
+*.pyc
+.env
