@@ -48,7 +48,7 @@ public final class MainActivity extends Activity {
         WebView.setWebContentsDebuggingEnabled(false);
         reader = new WebView(this);
         reader.setBackgroundColor(0xfffaf8f1);
-        reader.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        reader.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
         WebSettings settings = reader.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -160,6 +160,18 @@ public final class MainActivity extends Activity {
         @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
             android.net.Uri url = request.getUrl();
             String path = url.getPath();
+            if (("https://"+HOST+"/device.js").equals(url.toString())
+                    && "GET".equals(request.getMethod()) && !request.isForMainFrame()) {
+                // The system list keeps the user's order even if Android falls back to
+                // English for our launcher label. No bridge from JS to Java is needed.
+                String tags = android.content.res.Resources.getSystem()
+                    .getConfiguration().getLocales().toLanguageTags();
+                String script = "window.ankhDeviceLocales = " +
+                    org.json.JSONObject.quote(tags) + ".split(',');";
+                return new WebResourceResponse("text/javascript", "UTF-8", 200, "OK",
+                    Collections.singletonMap("Cache-Control","no-store"),
+                    new ByteArrayInputStream(script.getBytes(StandardCharsets.UTF_8)));
+            }
             if (("https://"+HOST+"/check-updates").equals(url.toString())
                     && "GET".equals(request.getMethod()) && !request.isForMainFrame())
                 return catalogUpdate();
