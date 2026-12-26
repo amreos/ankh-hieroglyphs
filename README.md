@@ -2,7 +2,15 @@
 
 An open-source, nonprofit Android dictionary and learning tool for Ancient Egyptian. Includes a local SQLite catalog and an Arabic editorial interface. Search words by spelling, transcription or meaning, open linked examples, trace signs and practise with short Egyptian Arabic audio lessons.
 
-عَنخ مشروع غير ربحي لتعلّم المصرية القديمة وقراءة الكتابة الهيروغليفية. الواجهة بالعربية والمعاني المرجعية بالإنجليزية أو الألمانية. يعمل القاموس والدروس والألعاب دون اتصال. لا إعلانات ولا حسابات ولا اشتراكات.
+عَنخ مشروع غير ربحي لتعلّم المصرية القديمة وقراءة الكتابة الهيروغليفية. تتبع الواجهة لغة الجهاز تلقائيًا، ويمكن اختيار لغة من زر الكرة الأرضية. عند غياب لغة مدعومة تظهر الإنجليزية. المعاني المرجعية بالإنجليزية أو الألمانية، ويشمل المحتوى ترجمات آلية تحتاج مراجعة. التسجيلات بالمصرية. يعمل القاموس والدروس والألعاب دون اتصال.. لا إعلانات ولا حسابات ولا اشتراكات.
+
+## Language settings in 1.2.0 (3)
+
+Ankh uses the first supported device language and falls back to English. Tap the globe to pick a language or return to device settings. The preference, bookmarks and progress stay on this device.
+
+The 35 interface choices include Simplified and Traditional Chinese. The translations ship with the app and work offline. Some interface strings, exercises and short glosses use machine translation and may need corrections. Consult the English or German source definitions. The dictionary has partial coverage in other languages. All 21 recorded clips use a synthetic voice in Egyptian Arabic. The optional GitHub feed updates Arabic glosses only.
+
+To test language selection and screen layouts, run `python3 tests/locales.py` after building with `bash build.sh --unsigned`. The UI tests use Playwright with Chromium.
 
 ## تحديث المعاني
 
@@ -10,7 +18,7 @@ An open-source, nonprofit Android dictionary and learning tool for Ancient Egypt
 
 ## القاموس
 
-| المجموعة | محتوى الإصدار 1.1.0 |
+| المجموعة | محتوى الإصدار 1.2.0 |
 | --- | --- |
 | المداخل | ٣٥٬٨٢٠ مدخلًا بينها أسماء وألقاب وجذور |
 | الرسوم | ١٢٬٤٥٠ مدخلًا له رسم |

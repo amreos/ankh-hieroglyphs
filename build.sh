@@ -82,8 +82,8 @@ else
   mkdir -p "$work"/{classes,dex}
   cp AndroidManifest.xml "$work/AndroidManifest.xml"
   if [[ "$mode" == preview ]]; then
-    sed -i -e 's/package="com.atumss.ankh.hieroglyphs"/package="com.atumss.ankh.hieroglyphs.preview2"/' \
-      -e 's/android:label="عَنخ"/android:label="عَنخ ١٫١ تجريبي"/' "$work/AndroidManifest.xml"
+    sed -i -e 's/package="com.atumss.ankh.hieroglyphs"/package="com.atumss.ankh.hieroglyphs.preview3"/' \
+      -e 's/android:label="Ankh"/android:label="Ankh Preview"/' "$work/AndroidManifest.xml"
   fi
   "$bt/aapt2" compile --dir res -o "$work/res.zip"
   link=(-I "$platform" --manifest "$work/AndroidManifest.xml" -A assets -0 mp3 -0 ttf "$work/res.zip")
